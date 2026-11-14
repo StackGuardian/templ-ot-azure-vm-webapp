@@ -22,6 +22,7 @@ resource "azurerm_subnet" "web" {
 }
 
 # Application Gateway subnet: web traffic from allowed CIDRs plus the ports Azure needs to manage the gateway.
+#trivy:ignore:AVD-AZU-0047 The web app is public by design, allowed_http_cidrs is configurable
 resource "azurerm_network_security_group" "appgw" {
   name                = "${var.name_prefix}-appgw-nsg"
   location            = azurerm_resource_group.this.location
