@@ -205,3 +205,16 @@ run "access_logs_are_enabled" {
     error_message = "Application Gateway access logs must go to Log Analytics."
   }
 }
+
+# U-09
+run "instance_count_outside_1_to_5_is_rejected" {
+  command = plan
+
+  variables {
+    advanced_settings = {
+      instance_count = 6
+    }
+  }
+
+  expect_failures = [var.advanced_settings]
+}

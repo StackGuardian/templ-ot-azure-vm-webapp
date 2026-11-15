@@ -52,8 +52,8 @@ variable "advanced_settings" {
   }
 
   validation {
-    condition     = var.advanced_settings.instance_count >= 1
-    error_message = "At least one instance is needed."
+    condition     = var.advanced_settings.instance_count >= 1 && var.advanced_settings.instance_count <= 5
+    error_message = "instance_count must be between 1 and 5."
   }
 
   validation {
