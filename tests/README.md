@@ -29,6 +29,7 @@ tofu test -test-directory=tests/integration   # needs cloud credentials
 | U-06 | Unit | Web subnet allows HTTP only from the Application Gateway subnet and denies everything else | done |
 | U-07 | Unit | Port 80 on the Application Gateway is open only to `allowed_http_cidrs` | done |
 | U-08 | Unit | Application Gateway access logs go to Log Analytics | done |
+| U-09 | Unit | `advanced_settings.instance_count` above 5 is rejected | done |
 | I-01 | Integration | HTTP GET on the Application Gateway returns 200 and the demo page (retries while instances boot) | done |
 
 Integration tests are written but have not run against a real cloud account yet.
