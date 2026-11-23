@@ -218,3 +218,40 @@ run "instance_count_outside_1_to_5_is_rejected" {
 
   expect_failures = [var.advanced_settings]
 }
+
+# U-10
+run "ecdsa_ssh_key_is_rejected" {
+  command = plan
+
+  variables {
+    ssh_public_key = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMockKey"
+  }
+
+  expect_failures = [var.ssh_public_key]
+}
+
+# U-11
+run "empty_allowed_http_cidrs_are_rejected" {
+  command = plan
+
+  variables {
+    advanced_settings = {
+      allowed_http_cidrs = []
+    }
+  }
+
+  expect_failures = [var.advanced_settings]
+}
+
+# U-12
+run "vnet_cidr_smaller_than_a_slash_20_is_rejected" {
+  command = plan
+
+  variables {
+    advanced_settings = {
+      vnet_cidr = "10.0.0.0/24"
+    }
+  }
+
+  expect_failures = [var.advanced_settings]
+}
