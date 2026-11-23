@@ -6,7 +6,9 @@
   ],
   "properties": {
     "ssh_public_key": {
-      "type": "string"
+      "type": "string",
+      "description": "RSA or ED25519 public key, for example ssh-ed25519 AAAA...",
+      "pattern": "^ssh-(rsa|ed25519) .+$"
     },
     "name_prefix": {
       "type": "string",
@@ -167,7 +169,8 @@
                 },
                 "vnet_cidr": {
                   "type": "string",
-                  "default": "10.0.0.0/16"
+                  "default": "10.0.0.0/16",
+                  "description": "Address space of the VNet. Prefix length between /16 and /20"
                 },
                 "admin_username": {
                   "type": "string",
@@ -192,11 +195,14 @@
                   "default": [
                     "0.0.0.0/0"
                   ],
-                  "uniqueItems": true
+                  "uniqueItems": true,
+                  "minItems": 1
                 },
                 "log_retention_days": {
                   "type": "number",
-                  "default": 90
+                  "default": 90,
+                  "minimum": 30,
+                  "maximum": 730
                 },
                 "tags": {
                   "title": "Tags",

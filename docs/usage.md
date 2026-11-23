@@ -24,7 +24,7 @@ Use it to show a classic web tier on virtual machines in Azure.
 
 | Field | What it does | Default |
 |---|---|---|
-| SSH public key | **Required.** Your public SSH key, for example `ssh-ed25519 AAAA...` | none |
+| SSH public key | **Required.** Your public SSH key (RSA or ED25519), for example `ssh-ed25519 AAAA...` | none |
 | Name prefix | Prefix for all resource names. 2 to 16 lowercase letters, digits or hyphens, starting with a letter | `demo` |
 | Location | Azure region | Germany West Central |
 | VM size | Size of each VM. All listed sizes support Trusted Launch | B2s v2 (2 vCPU, 8 GiB) |
@@ -33,12 +33,12 @@ Use it to show a classic web tier on virtual machines in Azure.
 
 | Field | What it does | Default |
 |---|---|---|
-| VNet cidr | IP range of the new network | `10.0.0.0/16` |
+| VNet cidr | IP range of the new network. Prefix length between /16 and /20 | `10.0.0.0/16` |
 | Admin username | Name of the admin user on the VMs | `azureuser` |
 | Instance count | Number of VMs, 1 to 5 | `1` |
 | Encryption at host enabled | Also encrypts temp disk and caches on the host. Needs the subscription feature | off |
-| Allowed CIDR | IP ranges that may reach the web app. Public by default | `0.0.0.0/0` |
-| Log retention days | How long access logs are kept | `90` |
+| Allowed CIDR | IP ranges that may reach the web app. Public by default. Enter at least one range | `0.0.0.0/0` |
+| Log retention days | How long access logs are kept, 30 to 730 days | `90` |
 | Tags | Extra tags added to all resources | none |
 
 To show load balancing, set Instance count to 2 or more.
