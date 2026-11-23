@@ -51,7 +51,10 @@ resource "azurerm_linux_virtual_machine_scale_set" "web" {
 
   boot_diagnostics {}
 
+  # The NAT gateway must have its public IP before the instances boot: cloud-init installs
+  # nginx at first boot and does not retry.
   depends_on = [
+    azurerm_nat_gateway_public_ip_association.this,
     azurerm_subnet_nat_gateway_association.web,
     azurerm_subnet_network_security_group_association.web,
   ]

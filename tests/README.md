@@ -30,6 +30,9 @@ tofu test -test-directory=tests/integration   # needs cloud credentials
 | U-07 | Unit | Port 80 on the Application Gateway is open only to `allowed_http_cidrs` | done |
 | U-08 | Unit | Application Gateway access logs go to Log Analytics | done |
 | U-09 | Unit | `advanced_settings.instance_count` above 5 is rejected | done |
+| U-10 | Unit | An ECDSA `ssh_public_key` is rejected (Azure accepts only RSA and ED25519) | done |
+| U-11 | Unit | An empty `advanced_settings.allowed_http_cidrs` is rejected | done |
+| U-12 | Unit | An `advanced_settings.vnet_cidr` with a prefix length outside /16 to /20 is rejected | done |
 | I-01 | Integration | HTTP GET on the Application Gateway returns 200 and the demo page (retries while instances boot) | done |
 
 Integration tests are written but have not run against a real cloud account yet.
